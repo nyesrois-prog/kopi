@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <!-- viewport-fit=cover: agar rapi di iPhone dengan notch / Dynamic Island -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#18110E" />
+  <title>COFFE POJOK DEWE — Kopi Diracik untuk Anda</title>
+
+  <!-- Tailwind CSS CDN (URL diperbaiki) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts (URL diperbaiki) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwQo_o9PSwxOodH1CFd84MDL9N884k_oE5gcbbhSkB8BeMAxogYCyT929lkUHa-AUAdpQ/exec';></const>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: { xs: '420px' },
+          colors: {
+            espresso: '#18110E',
+            espressoLight: '#241A16',
+            cream: '#F8F5F1',
+            creamBorder: '#E5DDD3',
+            caramel: '#C59B6D',
+            caramelHover: '#B38859',
+            charcoal: '#231C18',
+            mutedBeige: '#CFC4BC'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Cegah scroll horizontal & zoom teks otomatis di iOS */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { overflow-x: hidden; min-height: 100vh; min-height: 100dvh; }
+    img, svg { max-width: 100%; }
+    /* Area aman iPhone (notch / home bar) */
+    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .safe-x { padding-left: max(1.5rem, env(safe-area-inset-left)); padding-right: max(1.5rem, env(safe-area-inset-right)); }
+    /* Hilangkan flash biru saat tap di mobile, target sentuh nyaman */
+    a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .tap { min-height: 44px; }
+
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .animate-spin-slow { animation: spinSlow 24s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spin-slow { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+    .nav-link { padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .nav-link:hover { color: #C59B6D; }
+    .nav-link.is-active { color: #fff; border-bottom-color: #C59B6D; }
+    .m-link.is-active { color: #C59B6D; font-weight: 600; }
+    summary::-webkit-details-marker { display: none; }
+    .flash { outline: 2px solid #C59B6D; outline-offset: 4px; }
+    body.lock { overflow: hidden; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #C59B6D; outline-offset: 3px; }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-caramel selection:text-espresso">
+
+  <!-- ==================== HERO & NAVIGATION ==================== -->
+  <div id="home" class="bg-espresso text-white relative overflow-hidden safe-top">
+
+    <!-- Warm glow (diperkecil di HP agar tidak melebar keluar layar) -->
+    <div class="absolute -top-20 -right-20 w-[320px] h-[320px] md:w-[600px] md:h-[600px] bg-caramel/10 rounded-full blur-[100px] md:blur-[130px] pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <header class="relative z-30 max-w-7xl mx-auto safe-x lg:px-12 py-4 sm:py-6 flex items-center justify-between">
+      <a href="#" class="flex flex-col items-start" aria-label="Coffe Pojok Dewe beranda">
+        <span class="font-serif text-xl sm:text-2xl lg:text-[26px] tracking-[0.14em] sm:tracking-[0.18em] font-semibold leading-none text-white">POJOK DEWE</span>
+        <span class="text-[8px] sm:text-[9px] tracking-[0.38em] text-mutedBeige mt-1 uppercase">COFFE</span>
+      </a>
+
+      <!-- Menu desktop (laptop ≥1024px) -->
+      <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-[11px] tracking-[0.18em] font-medium text-mutedBeige" aria-label="Menu utama">
+        <a href="#home" data-nav="home" class="nav-link">BERANDA</a>
+        <a href="#popular-picks" data-nav="popular-picks" class="nav-link">MENU</a>
+        <a href="#about" data-nav="about" class="nav-link">TENTANG</a>
+        <a href="#story" data-nav="story" class="nav-link">CERITA KAMI</a>
+        <a href="#locations" data-nav="locations" class="nav-link">LOKASI</a>
+        <a href="#journal" data-nav="journal" class="nav-link">JURNAL</a>
+        <a href="#contact" data-nav="contact" class="nav-link">KONTAK</a>
+      </nav>
+
+      <!-- Kanan: ikon + CTA (desktop) -->
+      <div class="hidden lg:flex items-center space-x-5">
+        <button data-open="search" aria-label="Cari" class="text-mutedBeige hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </button>
+        <button data-open="cart" aria-label="Keranjang" class="relative text-mutedBeige hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-count hidden absolute -top-2 -right-2 bg-caramel text-espresso text-[9px] font-bold w-4 h-4 rounded-full items-center justify-center">0</span>
+        </button>
+        <a href="#popular-picks" class="border border-white/30 hover:border-caramel hover:bg-caramel hover:text-espresso text-[10px] tracking-[0.18em] font-semibold px-5 py-2.5 transition-all">PESAN ONLINE</a>
+      </div>
+
+      <!-- Kanan: keranjang + hamburger (HP & tablet) -->
+      <div class="flex items-center gap-1 lg:hidden">
+        <button data-open="search" aria-label="Cari" class="text-white w-11 h-11 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </button>
+        <button data-open="cart" aria-label="Keranjang" class="relative text-white w-11 h-11 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-count hidden absolute top-1 right-1 bg-caramel text-espresso text-[9px] font-bold w-4 h-4 rounded-full items-center justify-center">0</span>
+        </button>
+        <button id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" class="text-white w-11 h-11 flex items-center justify-center">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Menu dropdown HP & tablet -->
+    <div id="mobile-menu" class="hidden lg:hidden relative z-30 bg-espressoLight border-t border-white/10 safe-x py-3 text-xs tracking-[0.18em]">
+      <a href="#home" data-nav="home" class="m-link tap flex items-center text-mutedBeige hover:text-white">BERANDA</a>
+      <a href="#popular-picks" data-nav="popular-picks" class="m-link tap flex items-center text-mutedBeige hover:text-white">MENU</a>
+      <a href="#about" data-nav="about" class="m-link tap flex items-center text-mutedBeige hover:text-white">TENTANG</a>
+      <a href="#story" data-nav="story" class="m-link tap flex items-center text-mutedBeige hover:text-white">CERITA KAMI</a>
+      <a href="#locations" data-nav="locations" class="m-link tap flex items-center text-mutedBeige hover:text-white">LOKASI</a>
+      <a href="#journal" data-nav="journal" class="m-link tap flex items-center text-mutedBeige hover:text-white">JURNAL</a>
+      <a href="#contact" data-nav="contact" class="m-link tap flex items-center text-mutedBeige hover:text-white">KONTAK</a>
+      <a href="#popular-picks" class="mt-3 mb-2 block text-center bg-caramel text-espresso font-semibold py-3.5">PESAN ONLINE</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="relative z-10 max-w-7xl mx-auto safe-x lg:px-12 pt-6 pb-14 sm:pb-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Kiri: teks -->
+      <div class="lg:col-span-6 text-center lg:text-left">
+        <p class="text-caramel text-[11px] sm:text-xs tracking-[0.28em] uppercase font-medium mb-4">SETIAP TEGUKAN, MOMEN ANDA.</p>
+
+        <h1 class="font-serif text-[2.6rem] xs:text-5xl sm:text-6xl lg:text-[68px] leading-[1.05] tracking-wide font-medium text-white">
+          KOPI<br/>DIRACIK<br/>
+          <span class="italic font-normal text-cream/95">untuk Anda</span>
+        </h1>
+
+        <p class="text-mutedBeige text-sm sm:text-base lg:text-[15px] leading-relaxed max-w-md mx-auto lg:mx-0 mt-6">
+          Kopi spesialti, suasana nyaman, dan momen-momen kecil yang membuat hari Anda lebih baik.
+        </p>
+
+        <div class="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 max-w-sm sm:max-w-none mx-auto lg:mx-0">
+          <a href="#popular-picks" class="tap flex items-center justify-center bg-caramel hover:bg-caramelHover text-espresso text-[11px] tracking-[0.18em] font-semibold px-7 py-3.5 transition-all">LIHAT MENU</a>
+          <a href="#locations" class="tap flex items-center justify-center border border-white/25 hover:border-white text-white text-[11px] tracking-[0.18em] font-medium px-7 py-3.5 transition-all">CARI KAFE</a>
+        </div>
+      </div>
+
+      <!-- Kanan: foto + badge -->
+      <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
+        <div class="relative w-full max-w-[540px] aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] rounded-sm overflow-hidden shadow-2xl bg-espressoLight">
+          <img
+            src="cangkir.jpg"
+            alt="Latte art di cangkir keramik putih dengan biji kopi di atas goni"
+            width="666" height="1023"
+            loading="eager" decoding="async"
+            class="w-full h-full object-cover object-[50%_62%] brightness-95"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-espresso/50 via-transparent to-espresso/30"></div>
+        </div>
+
+        <!-- Badge putar: di dalam layar pada HP, sedikit keluar di laptop -->
+        <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-espresso/90 border border-caramel/40 backdrop-blur-sm shadow-xl absolute -top-4 right-2 sm:right-4 lg:-right-4">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 animate-spin-slow text-caramel" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" /></defs>
+            <text font-size="8.2" font-weight="600" letter-spacing="2.3" fill="currentColor">
+              <textPath href="#circlePath" startOffset="0%">BIJI PILIHAN • SUMBER ETIS •</textPath>
+            </text>
+          </svg>
+          <svg class="w-5 h-5 text-caramel absolute" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21c4.418 0 8-4.03 8-9s-3.582-9-8-9-8 4.03-8 9 3.582 9 8 9Z"/><path d="M12 3c-2 3-2 6 0 9s2 6 0 9"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== POPULAR PICKS ==================== -->
+  <section id="popular-picks" class="bg-cream scroll-mt-4 relative overflow-hidden">
+    <!-- Foto latte art sebagai latar -->
+    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-no-repeat" style="background-image:url(images/latte-art.jpg);background-position:80% 60%"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-cream/85 lg:bg-cream/0 lg:bg-gradient-to-r lg:from-cream lg:via-cream/90 lg:to-cream/35"></div>
+    <div class="relative z-10 max-w-7xl mx-auto safe-x lg:px-12 py-14 sm:py-16 lg:py-20">
+      <div class="text-center max-w-xl mx-auto">
+        <p class="text-caramel text-[11px] tracking-[0.28em] uppercase font-medium mb-3">FAVORIT KAMI</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium">Pilihan Terlaris</h2>
+      </div>
+
+      <!-- 1 kolom HP · 2 kolom tablet · 4 kolom laptop -->
+      <div id="menu-grid" class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+
+        <article data-product="Caramel Latte" class="bg-white border border-creamBorder p-5 flex flex-col">
+          <h3 class="font-serif text-2xl font-semibold">Caramel Latte</h3>
+          <p class="text-xs text-charcoal/70 mt-2 leading-relaxed flex-1">Espresso, susu hangat, dan karamel buatan sendiri.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <span class="text-sm font-semibold">Rp 38.000</span>
+            <button data-name="Caramel Latte" data-price="38000" class="add-cart tap bg-espresso text-white hover:bg-caramel hover:text-espresso text-[10px] tracking-[0.16em] font-semibold px-4 transition-colors">TAMBAH</button>
+          </div>
+        </article>
+
+        <article data-product="Flat White" class="bg-white border border-creamBorder p-5 flex flex-col">
+          <h3 class="font-serif text-2xl font-semibold">Flat White</h3>
+          <p class="text-xs text-charcoal/70 mt-2 leading-relaxed flex-1">Double ristretto dengan microfoam yang lembut.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <span class="text-sm font-semibold">Rp 35.000</span>
+            <button data-name="Flat White" data-price="35000" class="add-cart tap bg-espresso text-white hover:bg-caramel hover:text-espresso text-[10px] tracking-[0.16em] font-semibold px-4 transition-colors">TAMBAH</button>
+          </div>
+        </article>
+
+        <article data-product="Cold Brew" class="bg-white border border-creamBorder p-5 flex flex-col">
+          <h3 class="font-serif text-2xl font-semibold">Cold Brew</h3>
+          <p class="text-xs text-charcoal/70 mt-2 leading-relaxed flex-1">Diseduh dingin 18 jam untuk rasa halus dan rendah asam.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <span class="text-sm font-semibold">Rp 36.000</span>
+            <button data-name="Cold Brew" data-price="36000" class="add-cart tap bg-espresso text-white hover:bg-caramel hover:text-espresso text-[10px] tracking-[0.16em] font-semibold px-4 transition-colors">TAMBAH</button>
+          </div>
+        </article>
+
+        <article data-product="Butter Croissant" class="bg-white border border-creamBorder p-5 flex flex-col">
+          <h3 class="font-serif text-2xl font-semibold">Butter Croissant</h3>
+          <p class="text-xs text-charcoal/70 mt-2 leading-relaxed flex-1">Dipanggang segar setiap pagi, renyah dan keemasan.</p>
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <span class="text-sm font-semibold">Rp 28.000</span>
+            <button data-name="Butter Croissant" data-price="28000" class="add-cart tap bg-espresso text-white hover:bg-caramel hover:text-espresso text-[10px] tracking-[0.16em] font-semibold px-4 transition-colors">TAMBAH</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VALUE PROPOSITION ==================== -->
+  <section id="about" class="bg-white border-y border-creamBorder scroll-mt-4 relative overflow-hidden">
+    <!-- Foto latte art sebagai latar -->
+    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-no-repeat" style="background-image:url(images/latte-art.jpg);background-position:20% 65%"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-white/90 lg:bg-white/0 lg:bg-gradient-to-l lg:from-white lg:via-white/90 lg:to-white/35"></div>
+    <div class="relative z-10 max-w-7xl mx-auto safe-x lg:px-12 py-14 sm:py-16 lg:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <p class="text-caramel text-[11px] tracking-[0.28em] uppercase font-medium mb-3">TENTANG KAMI</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium">Kopi spesialti, diseduh dengan sabar</h2>
+        <p class="text-charcoal/70 text-sm sm:text-base leading-relaxed mt-5">Coffe Pojok Dewe adalah kafe lingkungan yang dibangun dari biji kopi berkualitas, penyeduhan yang teliti, dan tempat duduk yang hangat. Inilah yang bisa Anda harapkan setiap berkunjung.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-creamBorder">
+
+        <div class="flex items-start space-x-4 lg:pr-6">
+          <div class="text-caramel mt-0.5 shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(30 12 12)"/><path d="M15.5 5.5c-2.5 2.5-2.5 5.5-3.5 6.5s-4 1-6.5 3.5"/></svg>
+          </div>
+          <div>
+            <h3 class="text-[11px] font-bold tracking-[0.14em] uppercase">BIJI PREMIUM</h3>
+            <p class="text-xs text-charcoal/70 mt-1 leading-relaxed">Dipilih dari daerah penghasil kopi terbaik.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4 lg:px-6">
+          <div class="text-caramel mt-0.5 shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v2M12 3v2"/></svg>
+          </div>
+          <div>
+            <h3 class="text-[11px] font-bold tracking-[0.14em] uppercase">DIRACIK DENGAN TELITI</h3>
+            <p class="text-xs text-charcoal/70 mt-1 leading-relaxed">Setiap cangkir diseduh oleh barista berpengalaman.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4 lg:px-6">
+          <div class="text-caramel mt-0.5 shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-[11px] font-bold tracking-[0.14em] uppercase">SUASANA NYAMAN</h3>
+            <p class="text-xs text-charcoal/70 mt-1 leading-relaxed">Tempat hangat untuk bekerja, mengobrol, atau bersantai.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4 lg:pl-6">
+          <div class="text-caramel mt-0.5 shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          </div>
+          <div>
+            <h3 class="text-[11px] font-bold tracking-[0.14em] uppercase">PENGANTARAN CEPAT</h3>
+            <p class="text-xs text-charcoal/70 mt-1 leading-relaxed">Segar sampai depan pintu, masih hangat.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ==================== OUR STORY ==================== -->
+  <section id="story" class="bg-espresso text-white scroll-mt-4">
+    <div class="max-w-7xl mx-auto safe-x lg:px-12 py-14 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div class="order-2 lg:order-1 text-center lg:text-left">
+        <p class="text-caramel text-[11px] tracking-[0.28em] uppercase font-medium mb-3">CERITA KAMI</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight">Satu cangkir, dibuat dengan perlahan</h2>
+        <p class="text-mutedBeige text-sm sm:text-base leading-relaxed mt-6 max-w-lg mx-auto lg:mx-0">Pojok Dewe bermula dari sebuah konter kecil dengan satu mesin giling dan satu aturan sederhana: jangan terburu-buru membuat kopi. Kami bekerja langsung dengan petani, menyangrai dalam jumlah kecil, dan melatih setiap barista untuk menyeduh dengan teliti.</p>
+        <p class="text-mutedBeige text-sm sm:text-base leading-relaxed mt-4 max-w-lg mx-auto lg:mx-0">Kini konter itu sudah menjadi kafe, tetapi aturannya tetap sama. Masuklah, duduklah, dan tinggal selama yang Anda mau.</p>
+        <dl class="mt-8 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
+          <div><dt class="text-[11px] tracking-[0.14em] text-mutedBeige">DISANGRAI</dt><dd class="font-serif text-2xl mt-1">Dalam jumlah kecil</dd></div>
+          <div><dt class="text-[11px] tracking-[0.14em] text-mutedBeige">DIPEROLEH</dt><dd class="font-serif text-2xl mt-1">Langsung dari petani</dd></div>
+          <div><dt class="text-[11px] tracking-[0.14em] text-mutedBeige">DISAJIKAN</dt><dd class="font-serif text-2xl mt-1">Segar setiap hari</dd></div>
+        </dl>
+      </div>
+      <div class="order-1 lg:order-2 w-full max-w-[460px] mx-auto aspect-[4/5] overflow-hidden rounded-sm shadow-2xl">
+        <img src="coffe.jpg" alt="Secangkir kopi hangat di atas karung goni" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_62%]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATIONS ==================== -->
+  <section id="locations" class="bg-cream scroll-mt-4 relative overflow-hidden">
+    <!-- Foto latte art sebagai latar -->
+    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-no-repeat" style="background-image:url(images/latte-art.jpg);background-position:70% 55%"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-cream/85 lg:bg-cream/0 lg:bg-gradient-to-r lg:from-cream lg:via-cream/90 lg:to-cream/35"></div>
+    <div class="relative z-10 max-w-7xl mx-auto safe-x lg:px-12 py-14 sm:py-16 lg:py-20">
+      <div class="text-center max-w-xl mx-auto">
+        <p class="text-caramel text-[11px] tracking-[0.28em] uppercase font-medium mb-3">CARI KAFE</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium">Lokasi Kami</h2>
+      </div>
+      <div class="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <article class="bg-white border border-creamBorder p-6 flex flex-col">
+          <h3 class="font-serif text-2xl font-semibold">Pojok Dewe Central</h3>
+          <p class="text-sm text-charcoal/70 mt-2">Jl. Merdeka No. 12</p>
+          <p class="text-xs text-charcoal/70 mt-4">Setiap hari, 07.00 – 22.00</p>
+          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pojok+Dewe+Central+Jl.+Merdeka+No.+12" class="tap mt-5 inline-flex items-center justify-center border border-charcoal/20 hover:bg-espresso hover:text-white text-[10px] tracking-[0.16em] font-semibold px-4 transition-colors">LIHAT RUTE</a>
+        </article>
+        <article class="bg-white border border-creamBorder p-6 flex flex-col">
+          <h3 class="font-serif text-2xl font-semibold">Pojok Dewe Riverside</h3>
+          <p class="text-sm text-charcoal/70 mt-2">Jl. Sungai Indah No. 5</p>
+          <p class="text-xs text-charcoal/70 mt-4">Setiap hari, 08.00 – 23.00</p>
+          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pojok+Dewe+Riverside+Jl.+Sungai+Indah+No.+5" class="tap mt-5 inline-flex items-center justify-center border border-charcoal/20 hover:bg-espresso hover:text-white text-[10px] tracking-[0.16em] font-semibold px-4 transition-colors">LIHAT RUTE</a>
+        </article>
+        <article class="bg-white border border-creamBorder p-6 flex flex-col">
+          <h3 class="font-serif text-2xl font-semibold">Pojok Dewe Garden</h3>
+          <p class="text-sm text-charcoal/70 mt-2">Jl. Taman Asri No. 8</p>
+          <p class="text-xs text-charcoal/70 mt-4">Setiap hari, 07.00 – 21.00</p>
+          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pojok+Dewe+Garden+Jl.+Taman+Asri+No.+8" class="tap mt-5 inline-flex items-center justify-center border border-charcoal/20 hover:bg-espresso hover:text-white text-[10px] tracking-[0.16em] font-semibold px-4 transition-colors">LIHAT RUTE</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== JOURNAL ==================== -->
+  <section id="journal" class="bg-white border-y border-creamBorder scroll-mt-4 relative overflow-hidden">
+    <!-- Foto latte art sebagai latar -->
+    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-no-repeat" style="background-image:url(images/latte-art.jpg);background-position:85% 62%"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-white/90 lg:bg-white/0 lg:bg-gradient-to-r lg:from-white lg:via-white/90 lg:to-white/35"></div>
+    <div class="relative z-10 max-w-3xl mx-auto safe-x py-14 sm:py-16 lg:py-20">
+      <div class="text-center">
+        <p class="text-caramel text-[11px] tracking-[0.28em] uppercase font-medium mb-3">DARI BALIK BAR</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium">Jurnal</h2>
+      </div>
+      <div class="mt-10 sm:mt-12 divide-y divide-creamBorder border-y border-creamBorder">
+        <details class="group py-5">
+          <summary class="tap cursor-pointer list-none flex items-center justify-between gap-4">
+            <span class="font-serif text-xl sm:text-2xl font-semibold">Cara mencicipi kopi ala barista</span>
+            <span class="text-caramel text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="text-sm sm:text-base text-charcoal/70 leading-relaxed mt-3">Seruput sedikit agar kopi menyebar di lidah. Perhatikan rasa pertama, lalu rasa akhirnya. Manis, asam, dan pahit masing-masing memberi tahu Anda tentang sangrai dan seduhannya.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="tap cursor-pointer list-none flex items-center justify-between gap-4">
+            <span class="font-serif text-xl sm:text-2xl font-semibold">Mengapa kami menyangrai dalam jumlah kecil</span>
+            <span class="text-caramel text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="text-sm sm:text-base text-charcoal/70 leading-relaxed mt-3">Jumlah kecil memungkinkan kami mengawasi setiap sangrai dengan cermat dan cepat menyesuaikan. Hasilnya, secangkir kopi dengan rasa sesuai yang dimaksud petani dan roaster kami.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="tap cursor-pointer list-none flex items-center justify-between gap-4">
+            <span class="font-serif text-xl sm:text-2xl font-semibold">Menyeduh kopi lebih enak di rumah</span>
+            <span class="text-caramel text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="text-sm sm:text-base text-charcoal/70 leading-relaxed mt-3">Gunakan biji segar, giling sesaat sebelum menyeduh, dan timbang kopi serta air. Rasio awal 1 bagian kopi berbanding 16 bagian air cocok untuk kebanyakan metode filter.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="bg-espresso text-white scroll-mt-4 relative overflow-hidden">
+    <!-- Foto latte art sebagai latar -->
+    <div aria-hidden="true" class="absolute inset-0 bg-cover bg-no-repeat" style="background-image:url(images/latte-art.jpg);background-position:25% 60%"></div>
+    <div aria-hidden="true" class="absolute inset-0 bg-espresso/90 lg:bg-espresso/0 lg:bg-gradient-to-l lg:from-espresso lg:via-espresso/90 lg:to-espresso/35"></div>
+    <div class="relative z-10 max-w-7xl mx-auto safe-x lg:px-12 py-14 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+      <div class="text-center lg:text-left">
+        <p class="text-caramel text-[11px] tracking-[0.28em] uppercase font-medium mb-3">KONTAK</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium">Sapa kami</h2>
+        <p class="text-mutedBeige text-sm sm:text-base leading-relaxed mt-5 max-w-md mx-auto lg:mx-0">Ada pertanyaan, pesanan katering, atau masukan? Kirim pesan dan kami akan membalas dalam satu hari kerja.</p>
+        <ul class="mt-6 space-y-2 text-sm text-mutedBeige">
+          <li><a id="contact-email-link" href="mailto:hello@pojokdewe.com" class="hover:text-caramel">hello@pojokdewe.com</a></li>
+          <li>Setiap hari, 07.00 – 22.00</li>
+        </ul>
+      </div>
+      <form id="contact-form" novalidate class="space-y-4 w-full max-w-lg mx-auto lg:mx-0">
+        <div>
+          <label for="c-name" class="block text-[11px] tracking-[0.14em] text-mutedBeige mb-1.5">NAMA</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required class="w-full bg-espressoLight border border-white/15 focus:border-caramel text-base text-white px-4 py-3 outline-none" />
+        </div>
+        <div>
+          <label for="c-email" class="block text-[11px] tracking-[0.14em] text-mutedBeige mb-1.5">EMAIL</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required class="w-full bg-espressoLight border border-white/15 focus:border-caramel text-base text-white px-4 py-3 outline-none" />
+        </div>
+        <div>
+          <label for="c-msg" class="block text-[11px] tracking-[0.14em] text-mutedBeige mb-1.5">PESAN</label>
+          <textarea id="c-msg" name="message" rows="4" required class="w-full bg-espressoLight border border-white/15 focus:border-caramel text-base text-white px-4 py-3 outline-none resize-y"></textarea>
+        </div>
+        <input type="text" name="website" id="c-website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+        <p id="contact-status" role="status" class="text-sm min-h-[1.25rem]"></p>
+        <button type="submit" class="tap w-full sm:w-auto bg-caramel hover:bg-caramelHover text-espresso text-[11px] tracking-[0.18em] font-semibold px-8 py-3.5 transition-colors">KIRIM PESAN</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-espresso text-mutedBeige border-t border-white/10 safe-bottom">
+    <div class="max-w-7xl mx-auto safe-x lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-serif text-xl tracking-[0.16em] font-semibold text-white">POJOK DEWE</span>
+        <span class="block text-[9px] tracking-[0.38em] mt-1">COFFE</span>
+      </div>
+      <p class="text-xs">© 2026 Coffe Pojok Dewe. Hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== BACK TO TOP ==================== -->
+  <button id="to-top" aria-label="Kembali ke atas" class="hidden fixed z-40 right-4 w-11 h-11 rounded-full bg-caramel text-espresso shadow-lg items-center justify-center hover:bg-caramelHover" style="bottom:max(1rem, env(safe-area-inset-bottom))">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6"/></svg>
+  </button>
+
+  <!-- ==================== SEARCH OVERLAY ==================== -->
+  <div id="search-overlay" class="hidden fixed inset-0 z-50 bg-espresso/95 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-label="Cari">
+    <div class="max-w-2xl mx-auto safe-x pt-6 pb-10 safe-top">
+      <div class="flex items-center gap-3 border-b border-white/20 pb-3">
+        <svg class="w-5 h-5 text-caramel shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input id="search-input" type="search" placeholder="Cari menu atau halaman…" autocomplete="off" class="flex-1 bg-transparent text-white text-lg placeholder-mutedBeige/60 outline-none min-w-0" />
+        <button data-close="search" aria-label="Tutup pencarian" class="text-white w-11 h-11 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <ul id="search-results" class="mt-4 divide-y divide-white/10 text-white"></ul>
+    </div>
+  </div>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-overlay" class="hidden fixed inset-0 z-50">
+    <div data-close="cart" class="absolute inset-0 bg-black/60"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-cream text-charcoal flex flex-col shadow-2xl safe-top" role="dialog" aria-modal="true" aria-label="Keranjang">
+      <div class="flex items-center justify-between safe-x sm:px-6 py-4 border-b border-creamBorder">
+        <h2 class="font-serif text-2xl font-semibold">Pesanan Anda</h2>
+        <button data-close="cart" aria-label="Tutup keranjang" class="w-11 h-11 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <ul id="cart-items" class="flex-1 overflow-y-auto safe-x sm:px-6 divide-y divide-creamBorder"></ul>
+      <div class="safe-x sm:px-6 py-4 border-t border-creamBorder safe-bottom">
+        <input id="cart-name" type="text" maxlength="60" autocomplete="name" placeholder="Nama Anda (opsional)" class="w-full mb-2 bg-white border border-creamBorder focus:border-caramel text-base px-3 py-2.5 outline-none" />
+        <input id="cart-note" type="text" maxlength="200" placeholder="Catatan / nomor meja (opsional)" class="w-full mb-3 bg-white border border-creamBorder focus:border-caramel text-base px-3 py-2.5 outline-none" />
+        <div class="flex items-center justify-between text-sm font-semibold mb-3"><span>Total</span><span id="cart-total">Rp 0</span></div>
+        <button id="checkout-btn" class="tap w-full bg-espresso hover:bg-caramel hover:text-espresso text-white text-[11px] tracking-[0.18em] font-semibold py-3.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">PESAN VIA WHATSAPP</button>
+      </div>
+    </aside>
+  </div>
+
+<script>
+    // ====== PENGATURAN: ganti sesuai bisnis Anda ======
+    const CONTACT_EMAIL   = 'hello@pojokdewe.com';
+    const WHATSAPP_NUMBER = ''; // contoh: '6281234567890' (kosong = pilih kontak sendiri)
+    const SHEET_URL       = ''; // tempel URL Web App Google Apps Script (berakhiran /exec)
+
+    const $  = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ====== Menu HP / tablet ======
+    const btn = $('#mobile-menu-btn'), menu = $('#mobile-menu');
+    function setMenu(open) {
+      menu.classList.toggle('hidden', !open);
+      $('#icon-open').classList.toggle('hidden', open);
+      $('#icon-close').classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    }
+    btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+    $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
+
+    // ====== Scroll halus + penanda menu aktif ======
+    const ids = ['home', 'popular-picks', 'about', 'story', 'locations', 'journal', 'contact'];
+    function setActive(id) {
+      $$('[data-nav]').forEach(a => a.classList.toggle('is-active', a.dataset.nav === id));
+    }
+    function updateSpy() {
+      const y = window.scrollY + 140;
+      let current = ids[0];
+      ids.forEach(id => { const el = document.getElementById(id); if (el && el.offsetTop <= y) current = id; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = 'contact';
+      setActive(current);
+      const t = $('#to-top');
+      const show = window.scrollY > 600;
+      t.classList.toggle('hidden', !show); t.classList.toggle('flex', show);
+    }
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(() => { updateSpy(); ticking = false; }); ticking = true; }
+    }, { passive: true });
+    window.addEventListener('resize', updateSpy);
+    updateSpy();
+
+    function goTo(id) {
+      const el = document.getElementById(id); if (!el) return;
+      el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', '#' + id);
+    }
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      if (id && document.getElementById(id)) { e.preventDefault(); goTo(id); }
+    }));
+    $('#to-top').addEventListener('click', () => goTo('home'));
+
+    // ====== Overlay (cari & keranjang) ======
+    function openOverlay(name) {
+      $('#' + name + '-overlay').classList.remove('hidden');
+      document.body.classList.add('lock');
+      if (name === 'search') { setTimeout(() => $('#search-input').focus(), 30); renderSearch(''); }
+      if (name === 'cart') renderCart();
+    }
+    function closeOverlays() {
+      $$('#search-overlay, #cart-overlay').forEach(o => o.classList.add('hidden'));
+      document.body.classList.remove('lock');
+    }
+    $$('[data-open]').forEach(b => b.addEventListener('click', () => { setMenu(false); openOverlay(b.dataset.open); }));
+    $$('[data-close]').forEach(b => b.addEventListener('click', closeOverlays));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlays(); });
+
+    // ====== Keranjang ======
+    const cart = {}; // { nama: {price, qty} }
+    const count = () => Object.values(cart).reduce((n, i) => n + i.qty, 0);
+    const total = () => Object.values(cart).reduce((n, i) => n + i.qty * i.price, 0);
+
+    function addToCart(name, price) {
+      cart[name] = cart[name] || { price, qty: 0 };
+      cart[name].qty++;
+      updateBadges();
+      if (!$('#cart-overlay').classList.contains('hidden')) renderCart();
+    }
+    function updateBadges() {
+      const c = count();
+      $$('.cart-count').forEach(el => { el.textContent = c; el.classList.toggle('hidden', c === 0); el.classList.toggle('flex', c > 0); });
+    }
+    function renderCart() {
+      const list = $('#cart-items'); list.innerHTML = '';
+      const names = Object.keys(cart);
+      if (!names.length) {
+        list.innerHTML = '<li class="py-10 text-center text-sm text-charcoal/70">Keranjang masih kosong.<br><button data-goto="popular-picks" class="mt-4 underline text-caramelHover">Lihat menu</button></li>';
+        $('[data-goto]', list).addEventListener('click', () => { closeOverlays(); goTo('popular-picks'); });
+      }
+      names.forEach(n => {
+        const it = cart[n];
+        const li = document.createElement('li');
+        li.className = 'py-4 flex items-center justify-between gap-3';
+        li.innerHTML = '<div class="min-w-0"><p class="font-serif text-lg font-semibold truncate"></p><p class="text-xs text-charcoal/70 mt-0.5"></p></div>' +
+          '<div class="flex items-center gap-1 shrink-0">' +
+          '<button data-act="dec" aria-label="Kurangi" class="w-9 h-9 border border-creamBorder hover:bg-white">−</button>' +
+          '<span class="w-7 text-center text-sm font-semibold"></span>' +
+          '<button data-act="inc" aria-label="Tambah" class="w-9 h-9 border border-creamBorder hover:bg-white">+</button></div>';
+        $('p.font-serif', li).textContent = n;
+        $('p.text-xs', li).textContent = rupiah(it.price) + ' × ' + it.qty + ' = ' + rupiah(it.price * it.qty);
+        $('span', li).textContent = it.qty;
+        $('[data-act=inc]', li).addEventListener('click', () => { it.qty++; updateBadges(); renderCart(); });
+        $('[data-act=dec]', li).addEventListener('click', () => { it.qty--; if (it.qty <= 0) delete cart[n]; updateBadges(); renderCart(); });
+        list.appendChild(li);
+      });
+      $('#cart-total').textContent = rupiah(total());
+      $('#checkout-btn').disabled = !names.length;
+    }
+    $('#checkout-btn').addEventListener('click', () => {
+      const orderId = 'PD' + Date.now().toString(36).toUpperCase();
+      const custName = $('#cart-name').value.trim(), note = $('#cart-note').value.trim();
+      const items = Object.entries(cart).map(([n, i]) => ({ name: n, qty: i.qty, price: i.price }));
+      const lines = items.map(i => '- ' + i.name + ' x' + i.qty + ' (' + rupiah(i.price * i.qty) + ')');
+      let text = 'Halo Coffe Pojok Dewe, saya ingin memesan (' + orderId + '):\n' + lines.join('\n') + '\nTotal: ' + rupiah(total());
+      if (custName) text += '\nNama: ' + custName;
+      if (note) text += '\nCatatan: ' + note;
+      // Simpan ke Google Spreadsheet (tidak menunda pembukaan WhatsApp)
+      if (sheetOn()) sendToSheet({ type: 'order', orderId, name: custName, note, items }).catch(() => {});
+      const base = WHATSAPP_NUMBER ? 'https://wa.me/' + WHATSAPP_NUMBER : 'https://wa.me/';
+      window.open(base + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+
+    // ====== Pencarian ======
+    let products = [];
+    function initProducts() {
+      $$('.add-cart').forEach(b => b.addEventListener('click', () => {
+        addToCart(b.dataset.name, Number(b.dataset.price));
+        const old = b.textContent; b.textContent = 'DITAMBAH';
+        setTimeout(() => { b.textContent = old; }, 900);
+      }));
+      products = $$('[data-product]').map(el => ({
+        name: el.dataset.product, el,
+        desc: $('p', el).textContent,
+        price: Number($('.add-cart', el).dataset.price)
+      }));
+    }
+    initProducts();
+    const pages = [
+      ['home', 'Beranda'], ['popular-picks', 'Menu'], ['about', 'Tentang'], ['story', 'Cerita Kami'],
+      ['locations', 'Lokasi'], ['journal', 'Jurnal'], ['contact', 'Kontak']
+    ];
+    function renderSearch(q) {
+      q = q.trim().toLowerCase();
+      const ul = $('#search-results'); ul.innerHTML = '';
+      const add = html => { const li = document.createElement('li'); li.innerHTML = html; ul.appendChild(li); return li; };
+      const ps = products.filter(p => !q || (p.name + ' ' + p.desc).toLowerCase().includes(q));
+      const pg = q ? pages.filter(p => p[1].toLowerCase().includes(q)) : [];
+      if (!ps.length && !pg.length) { add('<p class="py-6 text-mutedBeige text-sm">Tidak ada hasil untuk “' + q.replace(/[<>&]/g, '') + '”.</p>'); return; }
+      ps.forEach(p => {
+        const li = add('<div class="py-4 flex items-center justify-between gap-3"><button class="text-left min-w-0 flex-1"><span class="block font-serif text-xl font-semibold"></span><span class="block text-xs text-mutedBeige mt-0.5"></span></button><button class="tap shrink-0 bg-caramel text-espresso text-[10px] tracking-[0.16em] font-semibold px-4">TAMBAH</button></div>');
+        $('.font-serif', li).textContent = p.name;
+        $('.text-xs', li).textContent = rupiah(p.price) + ' · ' + p.desc;
+        const [jump, addBtn] = $$('button', li);
+        jump.addEventListener('click', () => {
+          closeOverlays(); goTo('popular-picks');
+          setTimeout(() => { p.el.classList.add('flash'); setTimeout(() => p.el.classList.remove('flash'), 1800); }, 500);
+        });
+        addBtn.addEventListener('click', () => { addToCart(p.name, p.price); addBtn.textContent = 'DITAMBAH'; setTimeout(() => addBtn.textContent = 'TAMBAH', 900); });
+      });
+      pg.forEach(([id, label]) => {
+        const li = add('<button class="tap w-full text-left py-4 text-sm tracking-[0.14em] text-mutedBeige hover:text-white"></button>');
+        $('button', li).textContent = 'Buka halaman: ' + label;
+        $('button', li).addEventListener('click', () => { closeOverlays(); goTo(id); });
+      });
+    }
+    $('#search-input').addEventListener('input', e => renderSearch(e.target.value));
+
+    // ====== Google Spreadsheet ======
+    const sheetOn = () => /^https:\/\/script\.google\.com\//.test(SHEET_URL);
+    function sendToSheet(payload) {
+      return fetch(SHEET_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain: tanpa preflight CORS
+        body: JSON.stringify(payload)
+      }).then(r => r.json());
+    }
+    function makeCard(it) {
+      const el = document.createElement('article');
+      el.dataset.product = it.name;
+      el.className = 'bg-white border border-creamBorder p-5 flex flex-col';
+      el.innerHTML = '<h3 class="font-serif text-2xl font-semibold"></h3>' +
+        '<p class="text-xs text-charcoal/70 mt-2 leading-relaxed flex-1"></p>' +
+        '<div class="mt-5 flex items-center justify-between gap-3"><span class="text-sm font-semibold"></span>' +
+        '<button class="add-cart tap bg-espresso text-white hover:bg-caramel hover:text-espresso text-[10px] tracking-[0.16em] font-semibold px-4 transition-colors">TAMBAH</button></div>';
+      $('h3', el).textContent = it.name;
+      $('p', el).textContent = it.desc;
+      $('span', el).textContent = rupiah(it.price);
+      const b = $('button', el); b.dataset.name = it.name; b.dataset.price = it.price;
+      return el;
+    }
+    // Muat menu dari sheet "Menu" (jika gagal, menu bawaan di HTML tetap dipakai)
+    if (sheetOn()) {
+      fetch(SHEET_URL + '?action=menu').then(r => r.json()).then(d => {
+        if (d.ok && d.items && d.items.length) {
+          $('#menu-grid').replaceChildren(...d.items.map(makeCard));
+          initProducts();
+        }
+      }).catch(() => {});
+    }
+
+    // ====== Form kontak ======
+    $('#contact-email-link').textContent = CONTACT_EMAIL;
+    $('#contact-email-link').href = 'mailto:' + CONTACT_EMAIL;
+    $('#contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, st = $('#contact-status');
+      const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || !ok || !msg) {
+        st.className = 'text-sm min-h-[1.25rem] text-red-300';
+        st.textContent = !name ? 'Isi nama Anda.' : !ok ? 'Masukkan email yang valid.' : 'Tulis pesan Anda.';
+        return;
+      }
+      st.className = 'text-sm min-h-[1.25rem] text-caramel';
+      if (sheetOn()) {
+        st.textContent = 'Mengirim pesan…';
+        const submitBtn = $('button[type=submit]', f); submitBtn.disabled = true;
+        sendToSheet({ type: 'message', name, email, message: msg, website: $('#c-website').value })
+          .then(r => {
+            if (!r.ok) throw new Error(r.error || 'Gagal mengirim.');
+            st.textContent = 'Terima kasih! Pesan Anda sudah kami terima.';
+            f.reset();
+          })
+          .catch(err => {
+            st.className = 'text-sm min-h-[1.25rem] text-red-300';
+            st.textContent = 'Gagal mengirim pesan. Coba lagi atau hubungi ' + CONTACT_EMAIL + '.';
+          })
+          .finally(() => { submitBtn.disabled = false; });
+        return;
+      }
+      // Cadangan jika SHEET_URL belum diisi: buka aplikasi email
+      st.textContent = 'Membuka aplikasi email Anda…';
+      const body = 'Nama: ' + name + '\nEmail: ' + email + '\n\n' + msg;
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Pesan dari ' + name) + '&body=' + encodeURIComponent(body);
+      f.reset();
+    });
+  </script>
+</body>
+</html>
